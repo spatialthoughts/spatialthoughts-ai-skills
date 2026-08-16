@@ -1,11 +1,11 @@
 {
   "name": "cloud-native-remote-sensing",
   "description": "Claude Code skills for cloud-native remote sensing and geospatial analysis",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "spatialthoughts"
   },
   "license": "MIT",
-  "keywords": ["geospatial", "remote-sensing", "cloud-native", "xarray", "stac"],
-  "skills": ["./skills/cloud-native-remote-sensing"]
+  "keywords": ["geospatial", "remote-sensing", "cloud-native", "xarray", "stac", "gdal", "cog"],
+  "skills": ["./skills/cloud-native-remote-sensing", "./skills/create-cog"]
 }

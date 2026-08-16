@@ -10,6 +10,17 @@ A guide for writing cloud-native remote sensing code in Python. Covers STAC sear
 
 **When to use:** Invoke at the start of a session before writing or editing any remote sensing analysis code — e.g. when creating a new notebook, adding a new workflow, or debugging an existing one.
 
+### `create-cog`
+
+A guide for converting geospatial raster data to a Cloud-Optimized GeoTIFF
+(COG) using GDAL. Covers activating a conda environment with GDAL,
+detecting the GDAL version to pick the right conversion command, validating
+inputs/outputs with `rio-cogeo`, setting compression and predictor options,
+file naming conventions, and converting remote files in place using GDAL
+Virtual File Systems (`/vsicurl/`).
+
+**When to use:** Invoke whenever you need to convert any raster to a COG.
+
 ## Installation
 
 ### Option A: Claude Code Plugin (recommended)
@@ -28,20 +39,25 @@ Add this repo as a plugin marketplace source, then install the skill:
 /reload-plugins
 ```
 
-Once installed, invoke the skill with:
+This installs both skills. Invoke either with:
 
 ```
 /cloud-native-remote-sensing
+/create-cog
 ```
 
 ### Option B: Copy the skill file into your project
 
-Place `SKILL.md` directly in your project's `.claude/skills/cloud-native-remote-sensing/` directory:
+Place `SKILL.md` directly in your project's `.claude/skills/<skill-name>/` directory, e.g.:
 
 ```bash
 mkdir -p .claude/skills/cloud-native-remote-sensing
 curl -o .claude/skills/cloud-native-remote-sensing/SKILL.md \
   https://raw.githubusercontent.com/spatialthoughts/spatialthoughts-ai-skills/main/skills/cloud-native-remote-sensing/SKILL.md
+
+mkdir -p .claude/skills/create-cog
+curl -o .claude/skills/create-cog/SKILL.md \
+  https://raw.githubusercontent.com/spatialthoughts/spatialthoughts-ai-skills/main/skills/create-cog/SKILL.md
 ```
 
 ### Option C: Copy the contents into CLAUDE.md
@@ -50,6 +66,7 @@ Append the skill content to your project's `CLAUDE.md`:
 
 ```bash
 curl https://raw.githubusercontent.com/spatialthoughts/spatialthoughts-ai-skills/main/skills/cloud-native-remote-sensing/SKILL.md >> CLAUDE.md
+curl https://raw.githubusercontent.com/spatialthoughts/spatialthoughts-ai-skills/main/skills/create-cog/SKILL.md >> CLAUDE.md
 ```
 
 ## Python Stack
